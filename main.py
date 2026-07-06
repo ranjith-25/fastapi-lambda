@@ -1,0 +1,17 @@
+from fastapi import FastAPI
+from mangum import Mangum
+
+app = FastAPI()
+
+
+@app.get("/")
+def root():
+    return {"message": "Hello from AWS Lambda!"}
+
+
+@app.get("/health")
+def health():
+    return {"status": "OK"}
+
+
+handler = Mangum(app)
